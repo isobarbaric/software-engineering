@@ -27,6 +27,7 @@ owners; verification is part of implementation.
 | `build-frontend` | Apply React and TypeScript architecture and interaction rules. |
 | `build-backend` | Apply rules for APIs, services, persistence, and external effects. |
 | `build-migrations` | Plan and review schema changes, rollout, and recovery. |
+| `reframe-problem` | Clarify a problem using established vocabulary, verified sources, and related fields. |
 | `name-software-concepts` | Choose clear names for software concepts and contracts. |
 | `verify-implementation` | Verify implementation against its plan and failure boundaries. |
 | `write-code-comments` | Explain non-obvious reasons, constraints, and invariants. |
