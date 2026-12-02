@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reframe Problem"
+  short_description: "Find the technical concepts behind a problem"
+  default_prompt: "Use $reframe-problem to identify established concepts behind this software problem, verify useful sources, and rewrite the problem statement without changing its requirements."
