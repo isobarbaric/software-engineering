@@ -107,7 +107,7 @@ class NoUnderscorePydanticModelNamesTests(unittest.TestCase):
         )), 1)
 
     def test_cli_enforces_both_profiles_and_accepts_the_rename(self) -> None:
-        for profile in ("general", "software-factory"):
+        for profile in ("general", "application"):
             for name, expected_status in (("_Result", 1), ("Result", 0)):
                 with self.subTest(profile=profile, name=name):
                     result = subprocess.run(

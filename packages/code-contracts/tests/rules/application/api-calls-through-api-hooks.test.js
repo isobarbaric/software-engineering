@@ -1,17 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { softwareFactoryRules } from "../../../src/index.js";
+import { applicationRules } from "../../../src/index.js";
 import { lintRule } from "../../lint-rule.js";
 
-const ruleName = "software-factory/api-calls-through-api-hooks";
+const ruleName = "application/api-calls-through-api-hooks";
 const componentFilename =
   "frontend/src/app/projects/components/ProjectPanel.tsx";
 
 function messages(code, filename = componentFilename) {
   return lintRule({
     ruleName,
-    rule: softwareFactoryRules[ruleName],
+    rule: applicationRules[ruleName],
     code,
     filename,
   });

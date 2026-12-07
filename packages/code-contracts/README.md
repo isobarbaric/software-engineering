@@ -2,7 +2,7 @@
 
 Deterministic code contracts extracted from recurring review feedback.
 The plugin deliberately separates portable React/TypeScript contracts from
-Software Factory repository contracts.
+application-specific repository contracts.
 
 ## Presets
 
@@ -11,14 +11,14 @@ import codeContracts from "@isobarbaric/code-contracts";
 
 export default [
   ...codeContracts.configs.general,
-  // Or, only inside sf-platform:
-  // ...codeContracts.configs["software-factory"],
+  // Or, only inside the application repository:
+  // ...codeContracts.configs.application,
 ];
 ```
 
-`general` contains no Software Factory paths, imports, or vocabulary.
-`software-factory` includes `general` and adds checks whose meaning depends on
-the `sf-platform` architecture.
+`general` contains no application-specific paths, imports, or vocabulary.
+`application` includes `general` and adds checks whose meaning depends on
+the application repository's architecture.
 
 Rules are exposed under the `contracts` ESLint namespace, for example
 `contracts/dedicated-props-interface`.
@@ -28,9 +28,9 @@ package:
 
 ```sh
 pnpm contracts:check \
-  --repo /path/to/sf-platform \
+  --repo /path/to/target-repository \
   --changed-since origin/main \
-  --profile software-factory
+  --profile application
 ```
 
 `--changed-since` checks committed branch changes plus staged, unstaged, and
@@ -47,7 +47,7 @@ file or directory:
 
 ```sh
 PYTHONPATH=packages/code-contracts/python \
-  python3 -m code_contracts backend/software_factory
+  python3 -m code_contracts path/to/backend/package
 ```
 
 ## General rules
@@ -194,15 +194,15 @@ QueryClient bindings are recognized through `useQueryClient()`, `new
 QueryClient()`, explicit QueryClient parameter types, binding aliases, and
 conventional names ending in `queryClient`. There are no filename exemptions.
 
-## Software Factory rules
+## Application rules
 
 | Rule | Repository contract |
 | --- | --- |
-| `software-factory/api-calls-through-api-hooks` | `fetch` and `useV2Api` stay in `hooks/api` or approved transport infrastructure. |
-| `software-factory/document-tree-traversal-only-at-owner-boundary` | Document-tree traversal stays in approved owner modules; downstream consumers use owner-built indexes or derived results. |
+| `application/api-calls-through-api-hooks` | `fetch` and `useV2Api` stay in `hooks/api` or approved transport infrastructure. |
+| `application/document-tree-traversal-only-at-owner-boundary` | Document-tree traversal stays in approved owner modules; downstream consumers use owner-built indexes or derived results. |
 
-`software-factory/document-tree-traversal-only-at-owner-boundary` applies only
-to Software Factory's document-tree domain. It recognizes the canonical
+`application/document-tree-traversal-only-at-owner-boundary` applies only
+to the application's document-tree domain. It recognizes the canonical
 read-traversal APIs from `@/lib/document_navigator`, their aliases and namespace
 access, explicit document-tree traversal declarations, and traversal methods on
 objects visibly named as document trees. Approved owner modules are listed
@@ -260,7 +260,7 @@ methods while allowing foreign-key targets, relationship forward references,
 explicit `text` and `literal_column` boundaries, labels, defaults, predicate
 values, and update values.
 
-## Software Factory Python rules
+## Application Python rules
 
 | Rule | Repository contract |
 | --- | --- |
@@ -273,7 +273,7 @@ must be required, non-null UUIDs serialized under their exact snake-case names.
 Aliases, exclusions, defaults, factories, nullable unions, `ClassVar`, private
 attributes, and computed properties do not satisfy the wire contract. Generic
 wrappers and abstract response bases are exempt; concrete scoped collection
-responses are not. The Software Factory CLI profile recognizes
+responses are not. The `application` CLI profile recognizes
 `OrganizationScopedResponse` and `ProjectScopedResponse` as its canonical
 scope-marker bases.
 

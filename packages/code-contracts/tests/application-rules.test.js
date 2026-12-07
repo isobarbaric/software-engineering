@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { softwareFactoryRules } from "../src/index.js";
+import { applicationRules } from "../src/index.js";
 import { lintRule } from "./lint-rule.js";
 
 function messages(ruleName, code, filename) {
   return lintRule({
     ruleName,
-    rule: softwareFactoryRules[ruleName],
+    rule: applicationRules[ruleName],
     code,
     filename,
   });
@@ -15,7 +15,7 @@ function messages(ruleName, code, filename) {
 test("api-calls-through-api-hooks permits the API-hook boundary", () => {
   assert.equal(
     messages(
-      "software-factory/api-calls-through-api-hooks",
+      "application/api-calls-through-api-hooks",
       `export const useGetProject = () => useV2Api();`,
       "frontend/src/app/projects/hooks/api/useGetProject.ts",
     ).length,
@@ -25,7 +25,7 @@ test("api-calls-through-api-hooks permits the API-hook boundary", () => {
 
 test("api-calls-through-api-hooks rejects transport calls in domain components", () => {
   const result = messages(
-    "software-factory/api-calls-through-api-hooks",
+    "application/api-calls-through-api-hooks",
     `export function ProjectPanel() { const api = useV2Api(); return fetch("/projects"); }`,
     "frontend/src/app/projects/components/ProjectPanel.tsx",
   );
@@ -36,7 +36,7 @@ test("api-calls-through-api-hooks rejects transport calls in domain components",
 test("document-tree traversal permits owner-provided index lookups", () => {
   assert.equal(
     messages(
-      "software-factory/document-tree-traversal-only-at-owner-boundary",
+      "application/document-tree-traversal-only-at-owner-boundary",
       `const parent = nodesById.get(parentId);`,
       "frontend/src/app/documents/components/navigator/DocumentRow.tsx",
     ).length,
@@ -46,7 +46,7 @@ test("document-tree traversal permits owner-provided index lookups", () => {
 
 test("document-tree traversal rejects lookup outside the owner boundary", () => {
   const result = messages(
-    "software-factory/document-tree-traversal-only-at-owner-boundary",
+    "application/document-tree-traversal-only-at-owner-boundary",
     `import { findDocumentNodePath } from "@/lib/document_navigator/utils/treeUtils";
      const path = findDocumentNodePath(tree, (node) => node.id === nodeId);`,
     "frontend/src/app/documents/components/navigator/DocumentRow.tsx",

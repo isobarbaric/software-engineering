@@ -1,7 +1,7 @@
-# Software Factory Frontend Conventions
+# Application Frontend Conventions
 
-Read this reference for frontend work in the `sf-platform` repository. It
-extends the general `build-frontend` references with Software Factory's exact
+Read this reference for frontend work in the primary application repository.
+It extends the general `build-frontend` references with that repository's exact
 application vocabulary, paths, helpers, and architectural contracts. Do not
 apply these names or structures to another repository by analogy.
 
@@ -29,9 +29,8 @@ apply these names or structures to another repository by analogy.
 
 ## API Compatibility
 
-Software Factory's API compatibility contract treats backend response enums as
-open sets. Follow
-[API Compatibility Enforcement, ADR-011](https://factory.8090.ai/project/facffe35-75fc-4d5c-998e-db53f0431471/blueprints/bb5537d5-07eb-41a9-8877-37442f2e30ff):
+The application's API compatibility contract treats backend response enums as
+open sets. Follow the API Compatibility Enforcement decision (ADR-011):
 
 - server-enum switches and lookup maps require a non-throwing fallback;
 - render the raw value, a neutral affordance, or an unsupported notice as the
@@ -52,8 +51,8 @@ open sets. Follow
   project may receive that explicit project ID at the call site.
 - Use the established project-scoped, no-project, dual-mode, and global or
   super-admin route vocabulary.
-- Use typed route helpers and `SofaUrl` for persisted, shared, or compared
-  resource URLs. Preserve typed document line and comment anchors.
+- Use typed route helpers and the application's typed URL class for persisted,
+  shared, or compared resource URLs. Preserve typed document line and comment anchors.
 
 ## Layouts, Providers, And Components
 

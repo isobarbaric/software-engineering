@@ -95,7 +95,7 @@ export default createRule(
     docs: {
       ...architectureRuleMeta.docs,
       description:
-        "Confine Software Factory document-tree traversal to approved owner modules.",
+        "Confine application document-tree traversal to approved owner modules.",
     },
     messages: {
       traversal:

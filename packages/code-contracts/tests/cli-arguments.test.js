@@ -4,7 +4,7 @@ import test from "node:test";
 
 import { parseArguments } from "../src/cli/arguments.js";
 
-test("parses changed-since with an explicit Software Factory profile", () => {
+test("parses changed-since with an explicit application profile", () => {
   assert.deepEqual(
     parseArguments([
       "check",
@@ -13,7 +13,7 @@ test("parses changed-since with an explicit Software Factory profile", () => {
       "--changed-since",
       "origin/main",
       "--profile",
-      "software-factory",
+      "application",
       "--format",
       "json",
     ]),
@@ -22,7 +22,7 @@ test("parses changed-since with an explicit Software Factory profile", () => {
       repo: path.resolve("../target"),
       scope: "changed-since",
       base: "origin/main",
-      profile: "software-factory",
+      profile: "application",
       format: "json",
     },
   );

@@ -42,7 +42,7 @@ GENERAL_RULES: tuple[Rule, ...] = (
     check_sqlalchemy_query_columns_use_model_attributes,
 )
 
-SOFTWARE_FACTORY_RULES: tuple[Rule, ...] = (
+APPLICATION_RULES: tuple[Rule, ...] = (
     *GENERAL_RULES,
     partial(
         check_scoped_responses_include_scope_ids,
@@ -59,8 +59,8 @@ def rules_for_profile(profile: str) -> tuple[Rule, ...]:
 
     if profile == "general":
         return GENERAL_RULES
-    if profile == "software-factory":
-        return SOFTWARE_FACTORY_RULES
+    if profile == "application":
+        return APPLICATION_RULES
     raise ValueError(f"Unknown Python contract profile: {profile}")
 
 __all__ = [
@@ -69,7 +69,7 @@ __all__ = [
     "NoGenericDomainExceptionsOptions",
     "RepositoriesDoNotControlTransactionsOptions",
     "Rule",
-    "SOFTWARE_FACTORY_RULES",
+    "APPLICATION_RULES",
     "ScopedResponsesIncludeScopeIdsOptions",
     "SqlalchemyQueryColumnsUseModelAttributesOptions",
     "check_no_generic_domain_exceptions",

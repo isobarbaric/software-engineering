@@ -1,6 +1,6 @@
 import path from "node:path";
 
-const PROFILES = new Set(["general", "software-factory"]);
+const PROFILES = new Set(["general", "application"]);
 const FORMATS = new Set(["text", "json"]);
 
 const usage = `Usage:
@@ -15,7 +15,7 @@ Scopes:
   --all                  Check every tracked or untracked source file.
 
 Options:
-  --profile <profile>    general or software-factory (default: general).
+  --profile <profile>    general or application (default: general).
   --format <format>      text or json (default: text).
   --help                 Show this help.`;
 
@@ -84,7 +84,7 @@ const parseCheckArguments = (arguments_) => {
   }
   if (!PROFILES.has(options.profile)) {
     throw new Error(
-      `Unknown profile: ${options.profile}. Expected general or software-factory.`,
+      `Unknown profile: ${options.profile}. Expected general or application.`,
     );
   }
   if (!FORMATS.has(options.format)) {

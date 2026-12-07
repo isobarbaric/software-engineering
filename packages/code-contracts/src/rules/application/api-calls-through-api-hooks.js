@@ -33,7 +33,7 @@ export default createRule(
     ...architectureRuleMeta,
     docs: {
       ...architectureRuleMeta.docs,
-      description: "Keep Software Factory HTTP calls inside dedicated API-hook boundaries.",
+      description: "Keep application HTTP calls inside dedicated API-hook boundaries.",
     },
     messages: {
       boundary:
