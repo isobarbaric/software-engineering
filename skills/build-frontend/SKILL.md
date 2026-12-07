@@ -38,8 +38,8 @@ behavior, a public contract, authorization, data semantics, or deployment safety
 
 ## Read The Relevant Reference
 
-- For work in the Software Factory repository, read
-  [software-factory.md](references/software-factory.md) in the same pass as the
+- For work in the primary application repository, read
+  [application-conventions.md](references/application-conventions.md) in the same pass as the
   applicable general references. It contains repository-specific contracts and
   concrete application vocabulary; do not apply it to other repositories.
 - For ownership, tradeoffs, simplification, shared behavior, type contracts,

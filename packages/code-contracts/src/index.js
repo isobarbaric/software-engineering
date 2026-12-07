@@ -10,8 +10,8 @@ import noMirroredDerivedState from "./rules/general/no-mirrored-derived-state.js
 import noRedundantNullableOptionals from "./rules/general/no-redundant-nullable-optionals.js";
 import queryKeyParametersNonNullable from "./rules/general/query-key-parameters-non-nullable.js";
 import queryKeysFromFactories from "./rules/general/query-keys-from-factories.js";
-import apiCallsThroughApiHooks from "./rules/software-factory/api-calls-through-api-hooks.js";
-import documentTreeTraversalOnlyAtOwnerBoundary from "./rules/software-factory/document-tree-traversal-only-at-owner-boundary.js";
+import apiCallsThroughApiHooks from "./rules/application/api-calls-through-api-hooks.js";
+import documentTreeTraversalOnlyAtOwnerBoundary from "./rules/application/document-tree-traversal-only-at-owner-boundary.js";
 
 const generalRules = {
   "one-react-component-per-file": oneReactComponentPerFile,
@@ -28,9 +28,9 @@ const generalRules = {
   "query-keys-from-factories": queryKeysFromFactories,
 };
 
-const softwareFactoryRules = {
-  "software-factory/api-calls-through-api-hooks": apiCallsThroughApiHooks,
-  "software-factory/document-tree-traversal-only-at-owner-boundary":
+const applicationRules = {
+  "application/api-calls-through-api-hooks": apiCallsThroughApiHooks,
+  "application/document-tree-traversal-only-at-owner-boundary":
     documentTreeTraversalOnlyAtOwnerBoundary,
 };
 
@@ -41,7 +41,7 @@ const plugin = {
   },
   rules: {
     ...generalRules,
-    ...softwareFactoryRules,
+    ...applicationRules,
   },
   configs: {},
 };
@@ -62,17 +62,17 @@ plugin.configs.general = [
   },
 ];
 
-plugin.configs["software-factory"] = [
+plugin.configs.application = [
   ...plugin.configs.general,
   {
-    name: "contracts/software-factory",
+    name: "contracts/application",
     files: ["frontend/src/**/*.{ts,tsx}"],
     plugins: {
       contracts: plugin,
     },
-    rules: enabledRules(softwareFactoryRules),
+    rules: enabledRules(applicationRules),
   },
 ];
 
-export { generalRules, softwareFactoryRules };
+export { generalRules, applicationRules };
 export default plugin;

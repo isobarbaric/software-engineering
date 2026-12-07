@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { softwareFactoryRules } from "../../../src/index.js";
+import { applicationRules } from "../../../src/index.js";
 import { lintRule } from "../../lint-rule.js";
 
 const ruleName =
-  "software-factory/document-tree-traversal-only-at-owner-boundary";
+  "application/document-tree-traversal-only-at-owner-boundary";
 const treeUtilsImport =
   'import { findDocumentNodePath } from "@/lib/document_navigator/utils/treeUtils";';
 const consumerFilename =
@@ -13,7 +13,7 @@ const consumerFilename =
 function messages(code, filename = consumerFilename) {
   return lintRule({
     ruleName,
-    rule: softwareFactoryRules[ruleName],
+    rule: applicationRules[ruleName],
     code,
     filename,
   });

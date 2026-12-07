@@ -14,7 +14,7 @@ Identify every changed revision and persisted model. Useful commands include:
 
 ```bash
 git diff --name-only <base>...HEAD -- backend/migrations/versions/
-git diff <base>...HEAD -- backend/migrations/versions/ backend/software_factory/
+git diff <base>...HEAD -- backend/migrations/versions/ backend/<application-package>/
 ```
 
 For a pull request, use its authoritative base and full diff. Read the entire
@@ -177,7 +177,7 @@ finding must state:
 3. the consequence;
 4. the concrete correction.
 
-Critical and high findings are blocking. For Software Factory DBA review, begin
+Critical and high findings are blocking. For DBA review, begin
 each such finding with:
 
 `🚨 BLOCKING DBA RULES VIOLATION`

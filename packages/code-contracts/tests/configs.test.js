@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { Linter } from "eslint";
 import parser from "@typescript-eslint/parser";
-import plugin, { generalRules, softwareFactoryRules } from "../src/index.js";
+import plugin, { generalRules, applicationRules } from "../src/index.js";
 
 function lintWithPreset(preset, code, filename) {
   const linter = new Linter({ configType: "flat" });
@@ -31,7 +31,7 @@ test("plugin identity and preset namespaces use the code-contracts contract", ()
 
   for (const layer of [
     ...plugin.configs.general,
-    ...plugin.configs["software-factory"],
+    ...plugin.configs.application,
   ]) {
     assert.deepEqual(Object.keys(layer.plugins), ["contracts"]);
     assert.equal(layer.plugins.contracts, plugin);
@@ -48,14 +48,12 @@ test("general preset exposes only repository-agnostic rules", () => {
     ),
   );
   assert.ok(
-    Object.keys(configuredRules).every(
-      (name) => !name.includes("software-factory/") && !name.includes("sf-platform"),
-    ),
+    Object.keys(configuredRules).every((name) => !name.includes("application/")),
   );
 });
 
 test("both presets enforce import spacing by default", () => {
-  for (const preset of [plugin.configs.general, plugin.configs["software-factory"]]) {
+  for (const preset of [plugin.configs.general, plugin.configs.application]) {
     const result = lintWithPreset(
       preset,
       'import "first";\n\nimport "second";',
@@ -68,14 +66,14 @@ test("both presets enforce import spacing by default", () => {
   }
 });
 
-test("software-factory preset layers repository rules after general rules", () => {
-  const [generalLayer, repositoryLayer] = plugin.configs["software-factory"];
+test("application preset layers repository rules after general rules", () => {
+  const [generalLayer, repositoryLayer] = plugin.configs.application;
   assert.equal(generalLayer, plugin.configs.general[0]);
   assert.deepEqual(repositoryLayer.files, ["frontend/src/**/*.{ts,tsx}"]);
   assert.deepEqual(
     repositoryLayer.rules,
     Object.fromEntries(
-      Object.keys(softwareFactoryRules).map((name) => [
+      Object.keys(applicationRules).map((name) => [
         `contracts/${name}`,
         "error",
       ]),
@@ -85,7 +83,7 @@ test("software-factory preset layers repository rules after general rules", () =
 
 test("plugin exports every preset rule exactly once", () => {
   const generalNames = new Set(Object.keys(generalRules));
-  const repositoryNames = new Set(Object.keys(softwareFactoryRules));
+  const repositoryNames = new Set(Object.keys(applicationRules));
 
   assert.equal(
     [...generalNames].filter((name) => repositoryNames.has(name)).length,
@@ -120,14 +118,14 @@ test("general preset executes its TypeScript contracts", () => {
   );
 });
 
-test("software-factory preset applies repository rules only under frontend src", () => {
+test("application preset applies repository rules only under frontend src", () => {
   const inside = lintWithPreset(
-    plugin.configs["software-factory"],
+    plugin.configs.application,
     `fetch("/projects");`,
     "frontend/src/app/projects/ProjectPanel.tsx",
   );
   const outside = lintWithPreset(
-    plugin.configs["software-factory"],
+    plugin.configs.application,
     `fetch("/projects");`,
     "scripts/check-projects.ts",
   );
@@ -140,7 +138,7 @@ test("software-factory preset applies repository rules only under frontend src",
     })),
     [
       {
-        ruleId: "contracts/software-factory/api-calls-through-api-hooks",
+        ruleId: "contracts/application/api-calls-through-api-hooks",
         messageId: "boundary",
         severity: 2,
       },

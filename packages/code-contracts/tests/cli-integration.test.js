@@ -58,7 +58,7 @@ test("checks TypeScript and Python through their native analyzers", async (t) =>
   );
 });
 
-test("software-factory profile layers repository contracts over general rules", async (t) => {
+test("application profile layers repository contracts over general rules", async (t) => {
   const repository = createRepository({
     "frontend/src/app/Feature.tsx": `
       export const Feature = () => {
@@ -70,17 +70,17 @@ test("software-factory profile layers repository contracts over general rules", 
   t.after(repository.cleanup);
 
   const general = await runCheck(allOptions(repository.repo));
-  const softwareFactory = await runCheck(
-    allOptions(repository.repo, "software-factory"),
+  const applicationResult = await runCheck(
+    allOptions(repository.repo, "application"),
   );
   assert.equal(general.diagnostics.length, 0);
   assert.deepEqual(
-    softwareFactory.diagnostics.map(({ rule }) => rule),
-    ["contracts/software-factory/api-calls-through-api-hooks"],
+    applicationResult.diagnostics.map(({ rule }) => rule),
+    ["contracts/application/api-calls-through-api-hooks"],
   );
 });
 
-test("software-factory profile applies scoped Python response contracts", async (t) => {
+test("application profile applies scoped Python response contracts", async (t) => {
   const repository = createRepository({
     "backend/responses.py":
       "from pydantic import BaseModel\n\n" +
@@ -90,12 +90,12 @@ test("software-factory profile applies scoped Python response contracts", async 
   t.after(repository.cleanup);
 
   const general = await runCheck(allOptions(repository.repo));
-  const softwareFactory = await runCheck(
-    allOptions(repository.repo, "software-factory"),
+  const applicationResult = await runCheck(
+    allOptions(repository.repo, "application"),
   );
   assert.equal(general.diagnostics.length, 0);
   assert.deepEqual(
-    softwareFactory.diagnostics.map(({ rule, code }) => ({ rule, code })),
+    applicationResult.diagnostics.map(({ rule, code }) => ({ rule, code })),
     [
       {
         rule: "scoped-responses-include-scope-ids",

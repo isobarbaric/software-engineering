@@ -20,9 +20,9 @@ If dependencies are missing, use the tool repository's documented setup and
 lockfile; report an unavailable checkout/runtime as blocked evidence rather than
 silently substituting another linter.
 
-Select `--profile software-factory` for `sf-platform`; it includes general
-contracts plus Software Factory rules. Use `--profile general` elsewhere. Do not
-select a weaker profile to avoid findings.
+Select `--profile application` for the primary application repository; it
+includes general contracts plus application rules. Use `--profile general`
+elsewhere. Do not select a weaker profile to avoid findings.
 
 Choose exactly one scope:
 
@@ -42,14 +42,14 @@ classify its findings separately.
 
 ## Run and interpret
 
-Example for a Software Factory change targeting `origin/main`; replace the target
-path and comparison ref with the actual worktree and task baseline:
+Example for an application-repository change targeting `origin/main`; replace
+the target path and comparison ref with the actual worktree and task baseline:
 
 ```sh
 node /Users/krish/Desktop/code/software-engineering/packages/code-contracts/bin/code-contracts.js check \
   --repo /absolute/path/to/target-worktree \
   --changed-since origin/main \
-  --profile software-factory \
+  --profile application \
   --format json
 ```
 

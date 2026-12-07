@@ -79,7 +79,7 @@ pnpm contracts:check \
 ```
 
 Replace the target path and comparison ref with your repository and PR base.
-Use `software-factory` for additional rules specific to `sf-platform`.
+Use `application` for the additional application-specific rules.
 See the [linter documentation](packages/code-contracts/README.md) for rules and
 CLI scopes, and the [verification procedure](skills/verify-implementation/references/deterministic-lint.md)
 for required workflow checks.

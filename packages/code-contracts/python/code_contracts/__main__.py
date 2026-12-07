@@ -76,9 +76,9 @@ def main() -> int:
     parser.add_argument("paths", nargs="*", help="Python files or directories.")
     parser.add_argument(
         "--profile",
-        choices=["general", "software-factory"],
+        choices=["general", "application"],
         default="general",
-        help="Select the reusable or Software Factory contract profile.",
+        help="Select the reusable or application contract profile.",
     )
     parser.add_argument(
         "--stdin-json",
