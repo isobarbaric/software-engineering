@@ -9,11 +9,13 @@ from .no_generic_domain_exceptions import (
     NoGenericDomainExceptionsOptions,
     check_no_generic_domain_exceptions,
 )
+from .no_single_underscore_methods import check_no_single_underscore_methods
 from .no_tuple_service_results import (
     NoTupleServiceResultsOptions,
     check_no_tuple_service_results,
 )
 from .no_underscore_pydantic_model_names import check_no_underscore_pydantic_model_names
+from .prefer_explicit_control_flow import check_prefer_explicit_control_flow
 from .repositories_do_not_control_transactions import (
     RepositoriesDoNotControlTransactionsOptions,
     check_repositories_do_not_control_transactions,
@@ -36,8 +38,10 @@ class Rule(Protocol):
 
 GENERAL_RULES: tuple[Rule, ...] = (
     check_no_underscore_pydantic_model_names,
+    check_no_single_underscore_methods,
     check_no_tuple_service_results,
     check_no_generic_domain_exceptions,
+    check_prefer_explicit_control_flow,
     check_repositories_do_not_control_transactions,
     check_sqlalchemy_query_columns_use_model_attributes,
 )
@@ -73,8 +77,10 @@ __all__ = [
     "ScopedResponsesIncludeScopeIdsOptions",
     "SqlalchemyQueryColumnsUseModelAttributesOptions",
     "check_no_generic_domain_exceptions",
+    "check_no_single_underscore_methods",
     "check_no_tuple_service_results",
     "check_no_underscore_pydantic_model_names",
+    "check_prefer_explicit_control_flow",
     "check_repositories_do_not_control_transactions",
     "check_scoped_responses_include_scope_ids",
     "check_sqlalchemy_query_columns_use_model_attributes",

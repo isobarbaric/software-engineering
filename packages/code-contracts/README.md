@@ -215,11 +215,31 @@ tree-utility test is an owner-boundary test and is listed explicitly.
 
 | Rule | Deterministic contract |
 | --- | --- |
+| `no-single-underscore-methods` | Class methods use a public name or a double-underscore private name. Abstract methods, explicit overrides and selected enum hooks retain their interface names. |
+| `prefer-explicit-control-flow` | Use explicit `if` and `else` statements for nested decisions and procedural branches. Simple value selection is allowed. |
 | `no-underscore-pydantic-model-names` | Pydantic model class names must not begin with an underscore, including internal models and model subclasses. |
 | `no-tuple-service-results` | Public service methods do not return positional tuple products; named multi-value result envelopes are Pydantic models. |
 | `no-generic-domain-exceptions` | Services and repositories raise domain-specific failures instead of `ValueError`, `RuntimeError`, or `Exception`. |
 | `repositories-do-not-control-transactions` | Repositories may flush work but may not begin, commit, or roll back SQLAlchemy transactions. |
 | `sqlalchemy-query-columns-use-model-attributes` | SQLAlchemy column-selection APIs receive symbolic model attributes rather than string column names. |
+
+`no-single-underscore-methods` covers synchronous and asynchronous methods,
+including properties, static methods and class methods. It leaves module
+functions, local functions, attributes and special methods such as `__init__`
+alone. Double underscores trigger Python name mangling. To preserve an inherited
+method name, use `@override`, `@typing.override` or `@typing_extensions.override`.
+Abstract methods marked with `@abstractmethod` or `@abc.abstractmethod` and the
+enum hooks `_missing_` and `_generate_next_value_` are also allowed. The checker
+matches these spellings syntactically and does not resolve aliases or base types.
+
+Python's `prefer-explicit-control-flow` allows a simple choice such as
+`label = item.name if item else None`, a guarded call such as
+`size = len(items) if items else 0`, and conditional values in comprehensions.
+It flags standalone conditional expressions, a call in both arms, and direct
+`await`, `yield` or assignment expressions in either arm. It also flags nested
+decisions in a condition or arm, including through boolean and unary operators.
+Call arguments and lambda bodies are checked independently. Guard clauses and
+ordinary `if` statements do not need an `else`.
 
 `no-underscore-pydantic-model-names` recognizes Pydantic imports and aliases,
 `BaseModel`, `RootModel`, v1 and generic model bases, and subclasses and base
