@@ -226,3 +226,21 @@ test("CLI returns two for invalid invocation and missing repositories", () => {
   assert.equal(missing.status, 2);
   assert.match(missing.stderr, /Repository does not exist/u);
 });
+
+test("both Python profiles check method names and conditional expressions", async (t) => {
+  const repository = createRepository({
+    "reader.py": "class Reader:\n    def _read(self):\n        return a if ready else b\n",
+  });
+  t.after(repository.cleanup);
+
+  for (const profile of ["general", "application"]) {
+    const result = await runCheck(allOptions(repository.repo, profile));
+    assert.deepEqual(
+      result.diagnostics.map(({ rule, code }) => [rule, code]),
+      [
+        ["no-single-underscore-methods", "single-underscore-method"],
+        ["prefer-explicit-control-flow", "conditional-expression"],
+      ],
+    );
+  }
+});
