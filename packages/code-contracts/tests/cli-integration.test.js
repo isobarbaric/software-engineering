@@ -229,7 +229,7 @@ test("CLI returns two for invalid invocation and missing repositories", () => {
 
 test("both Python profiles check method names and conditional expressions", async (t) => {
   const repository = createRepository({
-    "reader.py": "class Reader:\n    def _read(self):\n        return a if ready else b\n",
+    "reader.py": "class Reader:\n    def _read(self):\n        label = a if ready else b\n        return load(label) if ready else reset()\n",
   });
   t.after(repository.cleanup);
 

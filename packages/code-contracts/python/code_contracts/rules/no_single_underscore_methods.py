@@ -9,14 +9,19 @@ from code_contracts.diagnostics import Diagnostic
 RULE_NAME = "no-single-underscore-methods"
 
 
-def is_override(decorator: ast.expr) -> bool:
-    if isinstance(decorator, ast.Name):
-        return decorator.id == "override"
-    return (
-        isinstance(decorator, ast.Attribute)
-        and decorator.attr == "override"
-        and isinstance(decorator.value, ast.Name)
-        and decorator.value.id in {"typing", "typing_extensions"}
+INTERFACE_DECORATORS = {
+    "override", "typing.override", "typing_extensions.override",
+    "abstractmethod", "abc.abstractmethod",
+}
+
+
+def declares_interface(node: ast.FunctionDef | ast.AsyncFunctionDef) -> bool:
+    if node.name in {"_missing_", "_generate_next_value_"}:
+        return True
+    return any(
+        ast.unparse(decorator) in INTERFACE_DECORATORS
+        for decorator in node.decorator_list
+        if isinstance(decorator, (ast.Name, ast.Attribute))
     )
 
 
@@ -37,7 +42,7 @@ class MethodNameChecker(ast.NodeVisitor):
             self.in_class
             and node.name.startswith("_")
             and not node.name.startswith("__")
-            and not any(is_override(decorator) for decorator in node.decorator_list)
+            and not declares_interface(node)
         ):
             if isinstance(node, ast.AsyncFunctionDef):
                 prefix = "async def "

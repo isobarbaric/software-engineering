@@ -60,3 +60,20 @@ class MethodNameTests(unittest.TestCase):
         """)
         findings = check_no_single_underscore_methods(source)
         self.assertEqual([item.line for item in findings], [9])
+
+    def test_preserves_abstract_methods_and_enum_hooks(self) -> None:
+        source = textwrap.dedent("""\
+            class Base:
+                @abstractmethod
+                def _read(self): pass
+                @property
+                @abc.abstractmethod
+                def _value(self): pass
+            class Color(Enum):
+                @classmethod
+                def _missing_(cls, value): pass
+                def _generate_next_value_(name, start, count, last): pass
+                def _helper_(self): pass
+        """)
+        findings = check_no_single_underscore_methods(source)
+        self.assertEqual([item.line for item in findings], [11])
